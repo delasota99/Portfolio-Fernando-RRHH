@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fernando de la Sota Escriche · Expediente Profesional RRHH</title>
+<meta name="description" content="Portfolio de Fernando de la Sota Escriche, profesional de RRHH especializado en construir departamentos de personas desde cero.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- ===== FOLDER TAB NAV ===== -->
+<header class="tabbar" id="tabbar">
+  <div class="tabbar-inner">
+    <a href="#inicio" class="tab-brand">F. de la Sota</a>
+    <nav class="tabs">
+      <a href="#inicio" class="tab" data-tab>Portada</a>
+      <a href="#trayectoria" class="tab" data-tab>Trayectoria</a>
+      <a href="#igualdad" class="tab" data-tab>Igualdad</a>
+      <a href="#proyectos" class="tab" data-tab>Proyectos</a>
+      <a href="#especializacion" class="tab" data-tab>Especialización</a>
+      <a href="#sobre-mi" class="tab" data-tab>Sobre mí</a>
+      <a href="#contacto" class="tab tab-cta" data-tab>Contacto</a>
+    </nav>
+    <button class="tab-toggle" id="tabToggle" aria-label="Abrir menú">☰</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== HERO / COVER ===== -->
+<section id="inicio" class="cover">
+  <div class="cover-folder">
+    <div class="cover-tab">EXPEDIENTE PROFESIONAL</div>
+
+    <div class="cover-stamp" data-stamp>
+      <div class="stamp-ring">
+        <span>DISPONIBLE PARA<br>NUEVOS RETOS</span>
+      </div>
+    </div>
+
+    <p class="cover-eyebrow">Nº EXP. RRHH · Actualizado 2026</p>
+    <h1 class="cover-name">Fernando de<br>la Sota Escriche</h1>
+    <p class="cover-role">Responsable de Recursos Humanos y Técnico en Igualdad</p>
+
+    <p class="cover-lede">
+      Construyo departamentos de RRHH desde cero — en entornos industriales y en startups —
+      y asesoro de forma directa a dirección general en talento, cultura organizacional y
+      cumplimiento normativo. Esto no es un currículum: es el expediente de todo lo que hay
+      detrás de esas líneas.
+    </p>
+
+    <div class="cover-actions">
+      <a href="#trayectoria" class="btn btn-primary">Ver trayectoria completa ↓</a>
+      <a href="https://drive.google.com/file/d/12Okz6-kTjzCKy6Py2EPsSC0_Cn09DOv1/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ghost">Descargar CV (PDF)</a>
+    </div>
+
+    <div class="cover-meta">
+      <span>Valencia / Madrid</span>
+      <span class="dot">·</span>
+      <span>Inglés B2</span>
+      <span class="dot">·</span>
+      <span>Grado en RRLL y RRHH — UCM</span>
+    </div>
+  </div>
+
+  <div class="cover-counters" id="counters">
+    <div class="counter-card">
+      <span class="counter-num" data-target="250" data-suffix="+">0</span>
+      <span class="counter-label">Empleados coordinados<br>en un único ciclo de vida</span>
+    </div>
+    <div class="counter-card">
+      <span class="counter-num" data-target="3" data-suffix="">0</span>
+      <span class="counter-label">Departamentos de RRHH<br>construidos desde cero</span>
+    </div>
+    <div class="counter-card">
+      <span class="counter-num" data-target="5" data-suffix="+">0</span>
+      <span class="counter-label">Años de trayectoria<br>en Recursos Humanos</span>
+    </div>
+    <div class="counter-card">
+      <span class="counter-num" data-target="5" data-suffix="">0</span>
+      <span class="counter-label">Organizaciones distintas<br>en las que he trabajado</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRAYECTORIA / TIMELINE ===== -->
+<section id="trayectoria" class="timeline-section">
+  <div class="section-head">
+    <p class="section-eyebrow">01 · Hoja de servicios</p>
+    <h2 class="section-title">Trayectoria</h2>
+    <p class="section-sub">Más de cinco años combinando gestión operativa, consultoría y docencia — siempre con las personas en el centro.</p>
+  </div>
+
+  <div class="filters" id="timelineFilters">
+    <button class="chip is-active" data-filter="all">Todo</button>
+    <button class="chip" data-filter="liderazgo">Liderazgo RRHH</button>
+    <button class="chip" data-filter="consultoria">Consultoría &amp; Cumplimiento</button>
+    <button class="chip" data-filter="docencia">Docencia</button>
+    <button class="chip" data-filter="startup">Startup</button>
+  </div>
+
+  <div class="timeline" id="timeline"><!-- injected by JS --></div>
+</section>
+
+<!-- ===== TRAYECTORIA EN IGUALDAD ===== -->
+<section id="igualdad" class="igualdad-section">
+  <div class="section-head">
+    <p class="section-eyebrow">01B · Expediente monográfico</p>
+    <h2 class="section-title">Trayectoria en Igualdad</h2>
+    <p class="section-sub">La misma materia, vista desde los tres lados posibles del proceso: la empresa que la recibe, la gestoría que la presta, y de nuevo la empresa — esta vez en solitario.</p>
+  </div>
+
+  <div class="igualdad-journey" id="igualdadJourney"><!-- injected by JS --></div>
+</section>
+
+<!-- ===== PROYECTOS ===== -->
+<section id="proyectos" class="projects-section">
+  <div class="section-head">
+    <p class="section-eyebrow">02 · Casos abiertos</p>
+    <h2 class="section-title">Proyectos</h2>
+    <p class="section-sub">Cada expediente es un problema real de personas, resuelto de principio a fin.</p>
+  </div>
+
+  <div class="filters" id="projectFilters">
+    <button class="chip is-active" data-filter="all">Todo</button>
+    <button class="chip" data-filter="cumplimiento">Cumplimiento normativo</button>
+    <button class="chip" data-filter="digital">Transformación digital</button>
+    <button class="chip" data-filter="cultura">Cultura &amp; personas</button>
+    <button class="chip" data-filter="formacion">Formación</button>
+    <button class="chip" data-filter="crisis">Gestión de crisis</button>
+  </div>
+
+  <div class="projects-grid" id="projectsGrid"><!-- injected by JS --></div>
+</section>
+
+<!-- ===== ESPECIALIZACIÓN ===== -->
+<section id="especializacion" class="skills-section">
+  <div class="section-head">
+    <p class="section-eyebrow">03 · Ficha técnica</p>
+    <h2 class="section-title">Áreas de especialización</h2>
+    <p class="section-sub">El tamaño de cada etiqueta refleja en cuántos de mis roles ha sido una responsabilidad real — no una autoevaluación.</p>
+  </div>
+
+  <div class="tagcloud" id="tagCloud"><!-- injected by JS --></div>
+
+  <div class="tools-strip">
+    <p class="tools-label">Herramientas &amp; sistemas</p>
+    <div class="tools-list">
+      <span>Jira Cloud</span><span>Woffu</span><span>Dynamics NAV</span><span>Slack</span>
+      <span>Microsoft Office</span><span>Robin</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOBRE MÍ ===== -->
+<section id="sobre-mi" class="about-section">
+  <div class="about-grid">
+    <div class="about-tab">SOBRE MÍ</div>
+    <div class="about-content">
+      <p class="section-eyebrow">04 · Declaración</p>
+      <h2 class="section-title">Más allá del expediente</h2>
+      <p>
+        Entré en el mundo laboral en tercero de carrera y desde entonces no he dejado de compaginar
+        responsabilidades: gestión operativa de RRHH, consultoría en igualdad y docencia en Formación
+        Profesional, muchas veces en paralelo. Ese ritmo me ha enseñado a priorizar, a no perder de
+        vista el detalle normativo y, sobre todo, a no tratar a las personas como líneas de un Excel.
+      </p>
+      <p>
+        Completé el Grado en Relaciones Laborales y Recursos Humanos en la UCM y he complementado mi
+        formación en gestión de RRHH y prevención de riesgos laborales. Fuera del trabajo, llevo 13
+        años coordinando equipos de voluntariado en la OJE, donde hoy gestiono funciones financieras,
+        legales y administrativas de la agrupación como Director.
+      </p>
+      <p>
+        También divulgo sobre derechos laborales en redes — porque creo que un empleado que entiende
+        sus derechos y un departamento de RRHH bien construido no están en bandos opuestos: son la
+        misma conversación vista desde dos lados.
+      </p>
+      <div class="about-facts">
+        <div><span>Formación</span>Grado en RRLL y RRHH — UCM · Formación en gestión de RRHH — Nebrija · PRL 50h — IRSST</div>
+        <div><span>Idiomas</span>Español (nativo) · Inglés (B2)</div>
+        <div><span>Ubicación</span>Valencia / Madrid — abierto a modelos presenciales, híbridos y remotos compatibles con horario EMEA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTO ===== -->
+<section id="contacto" class="contact-section">
+  <div class="contact-stamp" data-stamp>
+    <div class="stamp-ring stamp-ring--green">
+      <span>EXPEDIENTE<br>ABIERTO</span>
+    </div>
+  </div>
+  <h2 class="section-title contact-title">Hablemos</h2>
+  <p class="contact-sub">Si estás construyendo — o reconstruyendo — un área de personas y crees que puedo aportar, este expediente está abierto.</p>
+  <div class="contact-links">
+    <a href="mailto:delasotaescrichetrabajo@gmail.com">delasotaescrichetrabajo@gmail.com</a>
+    <a href="tel:+34638292643">+34 638 29 26 43</a>
+    <a href="https://www.linkedin.com/in/fernando-de-la-sota-escriche-47824a161" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.instagram.com/fernandorrhh_" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Fernando de la Sota Escriche — Expediente actualizado en 2026.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

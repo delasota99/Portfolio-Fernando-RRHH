@@ -1,0 +1,407 @@
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root {
+  --paper:        #F1E9D8;
+  --paper-card:   #FBF7EC;
+  --ink:          #1C2B3A;
+  --ink-soft:     #4C5D6E;
+  --stamp-red:    #9C3B2E;
+  --approved:     #2F6F5E;
+  --gold:         #B98A2E;
+  --line:         #D9CBA6;
+  --line-soft:    #E5D9BB;
+
+  --font-display: 'Fraunces', serif;
+  --font-mono:    'Space Mono', monospace;
+  --font-body:    'Work Sans', sans-serif;
+
+  --radius: 3px;
+  --shadow-card: 0 2px 0 var(--line), 0 10px 24px -14px rgba(28,43,58,0.35);
+  --max-w: 1100px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; color: var(--ink); }
+p { margin: 0; }
+a { color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+ul { margin: 0; padding: 0; }
+
+/* subtle paper grain */
+.grain {
+  position: fixed; inset: 0; pointer-events: none; z-index: 999;
+  opacity: 0.035; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stamp-red);
+  margin-bottom: 0.6rem;
+}
+.section-title { font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin-bottom: 0.6rem; }
+.section-sub { color: var(--ink-soft); max-width: 46ch; font-size: 1rem; }
+.section-head { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; }
+
+/* ============================================================
+   NAV — FOLDER TABS
+   ============================================================ */
+.tabbar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.tabbar-inner {
+  max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+}
+.tab-brand {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.05rem;
+  text-decoration: none;
+}
+.tabs { display: flex; gap: 0.2rem; }
+.tab {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em;
+  text-transform: uppercase; text-decoration: none; color: var(--ink-soft);
+  padding: 0.9rem 0.85rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.tab:hover, .tab.is-current { color: var(--ink); border-bottom-color: var(--stamp-red); }
+.tab-cta { color: var(--approved); }
+.tab-toggle { display: none; background: none; border: none; font-size: 1.3rem; color: var(--ink); }
+
+@media (max-width: 780px) {
+  .tabs {
+    position: absolute; top: 60px; left: 0; right: 0;
+    background: var(--paper); border-bottom: 1px solid var(--line);
+    flex-direction: column; padding: 0.5rem 1.5rem 1rem;
+    display: none;
+  }
+  .tabbar.is-open .tabs { display: flex; }
+  .tab { padding: 0.6rem 0; border-bottom: 1px solid var(--line-soft); }
+  .tab-toggle { display: block; }
+}
+
+/* ============================================================
+   COVER / HERO
+   ============================================================ */
+.cover { max-width: var(--max-w); margin: 0 auto; padding: 3.5rem 1.5rem 2rem; }
+.cover-folder {
+  position: relative;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 3.2rem 2.6rem 2.6rem;
+}
+.cover-tab {
+  position: absolute; top: -1px; left: 2.2rem; transform: translateY(-100%);
+  background: var(--ink); color: var(--paper-card);
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.cover-eyebrow {
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-soft);
+  letter-spacing: 0.06em; margin-bottom: 0.8rem;
+}
+.cover-name { font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.04; margin-bottom: 0.9rem; }
+.cover-role {
+  font-family: var(--font-mono); font-size: 0.95rem; color: var(--stamp-red);
+  margin-bottom: 1.4rem;
+}
+.cover-lede { max-width: 58ch; font-size: 1.08rem; color: var(--ink-soft); margin-bottom: 2rem; }
+
+.cover-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 1.8rem; }
+.btn {
+  font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.03em;
+  text-decoration: none; padding: 0.85rem 1.3rem; border-radius: var(--radius);
+  border: 1px solid var(--ink); transition: transform 0.15s ease, background 0.15s ease;
+  display: inline-block;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: var(--stamp-red); border-color: var(--stamp-red); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+.cover-meta {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-soft);
+  padding-top: 1.4rem; border-top: 1px dashed var(--line);
+}
+.cover-meta .dot { margin: 0 0.5rem; color: var(--line); }
+
+/* stamp graphic */
+.cover-stamp {
+  position: absolute; top: 2rem; right: 2.2rem;
+  opacity: 0; transform: scale(1.4) rotate(-8deg);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.cover-stamp.is-stamped { opacity: 1; transform: scale(1) rotate(-10deg); }
+.stamp-ring {
+  width: 118px; height: 118px; border-radius: 50%;
+  border: 2.5px solid var(--stamp-red); color: var(--stamp-red);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.04em;
+  text-transform: uppercase; line-height: 1.25; padding: 0.6rem;
+}
+.stamp-ring::before {
+  content: ''; position: absolute; width: 100px; height: 100px; border-radius: 50%;
+  border: 1px solid var(--stamp-red); opacity: 0.5;
+}
+.stamp-ring--green { border-color: var(--approved); color: var(--approved); }
+.stamp-ring--green::before { border-color: var(--approved); }
+
+@media (max-width: 640px) {
+  .cover-stamp { position: static; margin-bottom: 1.5rem; transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+
+/* counters */
+.cover-counters {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: var(--line); margin-top: 1.5rem;
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+}
+.counter-card { background: var(--paper-card); padding: 1.5rem 1.2rem; text-align: center; }
+.counter-num {
+  display: block; font-family: var(--font-display); font-weight: 600;
+  font-size: 2.1rem; color: var(--stamp-red);
+}
+.counter-label { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.4; }
+
+@media (max-width: 700px) {
+  .cover-counters { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ============================================================
+   FILTER CHIPS
+   ============================================================ */
+.filters {
+  display: flex; flex-wrap: wrap; gap: 0.6rem;
+  max-width: var(--max-w); margin: 1.8rem auto 2.4rem; padding: 0 1.5rem;
+}
+.chip {
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.02em;
+  background: transparent; border: 1px solid var(--line);
+  color: var(--ink-soft); padding: 0.5rem 1rem; border-radius: 100px;
+  transition: all 0.15s ease;
+}
+.chip:hover { border-color: var(--ink); color: var(--ink); }
+.chip.is-active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+.timeline-section { padding: 4rem 0; border-top: 1px solid var(--line); }
+.timeline { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; position: relative; }
+.timeline::before {
+  content: ''; position: absolute; left: calc(1.5rem + 5px); top: 0.5rem; bottom: 0.5rem;
+  width: 1px; background: var(--line);
+}
+@media (max-width: 640px) { .timeline::before { left: 1.7rem; } }
+
+.entry {
+  display: grid; grid-template-columns: 24px 1fr; gap: 1rem;
+  margin-bottom: 1.6rem;
+  animation: rise 0.4s ease both; animation-delay: var(--delay, 0ms);
+}
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.entry-marker { display: flex; justify-content: center; padding-top: 1.9rem; }
+.entry-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 2px solid var(--stamp-red); }
+
+.entry-card {
+  background: var(--paper-card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.6rem 1.8rem; box-shadow: var(--shadow-card);
+}
+.entry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+.entry-dates { font-family: var(--font-mono); font-size: 0.72rem; color: var(--stamp-red); letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+.entry-role { font-size: 1.25rem; margin-bottom: 0.25rem; }
+.entry-company { font-size: 0.92rem; color: var(--ink-soft); }
+.entry-bullets { list-style: none; }
+.entry-bullets li {
+  position: relative; padding-left: 1.1rem; margin-bottom: 0.5rem; font-size: 0.94rem; color: var(--ink);
+}
+.entry-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--line); }
+.entry-bullets li:last-child { margin-bottom: 0; }
+
+.mini-stamp { opacity: 0; transform: scale(1.3) rotate(-6deg); transition: opacity 0.3s ease, transform 0.3s ease; flex-shrink: 0; }
+.mini-stamp.is-stamped { opacity: 1; transform: scale(1) rotate(-6deg); }
+.mini-stamp-ring {
+  border: 2px solid var(--approved); color: var(--approved);
+  border-radius: 50%; width: 62px; height: 62px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.03em;
+}
+
+/* ============================================================
+   IGUALDAD JOURNEY (3-step narrative arc)
+   ============================================================ */
+.igualdad-section { padding: 4rem 0; border-top: 1px solid var(--line); background: var(--paper-card); }
+.igualdad-journey {
+  max-width: var(--max-w); margin: 2.4rem auto 0; padding: 0 1.5rem;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  position: relative;
+}
+.igualdad-journey::before {
+  content: '';
+  position: absolute; top: 2.6rem; left: calc(16.6% + 1.5rem); right: calc(16.6% + 1.5rem);
+  height: 1px; background: repeating-linear-gradient(to right, var(--stamp-red) 0 6px, transparent 6px 12px);
+  z-index: 0;
+}
+.igualdad-step {
+  position: relative; z-index: 1;
+  padding: 0 1.4rem;
+  animation: rise 0.4s ease both; animation-delay: var(--delay, 0ms);
+}
+.igualdad-step:not(:last-child) { border-right: 1px dashed var(--line); }
+.igualdad-step-num {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--paper); border: 2px solid var(--stamp-red); color: var(--stamp-red);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-weight: 700; font-size: 0.9rem;
+  margin-bottom: 1.1rem;
+}
+.igualdad-side {
+  font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--stamp-red); margin-bottom: 0.6rem;
+}
+.igualdad-role { font-size: 1.15rem; margin-bottom: 0.3rem; line-height: 1.3; }
+.igualdad-company { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.2rem; }
+.igualdad-dates { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-soft); margin-bottom: 1rem; }
+.igualdad-detail { font-size: 0.92rem; color: var(--ink); }
+
+@media (max-width: 780px) {
+  .igualdad-journey { grid-template-columns: 1fr; gap: 2.2rem; }
+  .igualdad-journey::before { display: none; }
+  .igualdad-step { padding: 0 0.2rem; border-right: none !important; }
+}
+
+/* ============================================================
+   PROJECTS
+   ============================================================ */
+.projects-section { padding: 4rem 0; border-top: 1px solid var(--line); }
+.projects-grid {
+  max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.3rem;
+}
+.project-card {
+  background: var(--paper-card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.6rem; box-shadow: var(--shadow-card); display: flex; flex-direction: column;
+}
+.project-company { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+.project-title { font-size: 1.15rem; margin-bottom: 0.7rem; line-height: 1.3; }
+.project-summary { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 1rem; flex-grow: 1; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.1rem; }
+.project-tags span {
+  font-family: var(--font-mono); font-size: 0.65rem; text-transform: uppercase;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 100px;
+  padding: 0.25rem 0.65rem; color: var(--ink-soft);
+}
+.project-toggle {
+  align-self: flex-start; background: none; border: none; font-family: var(--font-mono);
+  font-size: 0.75rem; color: var(--stamp-red); padding: 0; display: flex; gap: 0.3rem; align-items: center;
+}
+.project-detail {
+  font-size: 0.9rem; color: var(--ink-soft); margin-top: 0.9rem;
+  max-height: 0; overflow: hidden; opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.35s ease;
+}
+.project-card.is-open .project-detail { max-height: 260px; opacity: 1; }
+
+/* ============================================================
+   SKILLS / TAG CLOUD
+   ============================================================ */
+.skills-section { padding: 4rem 0; border-top: 1px solid var(--line); }
+.tagcloud {
+  max-width: var(--max-w); margin: 2.2rem auto 0; padding: 0 1.5rem;
+  display: flex; flex-wrap: wrap; gap: 0.7rem 0.9rem; align-items: center;
+}
+.tag-item {
+  font-family: var(--font-mono);
+  font-size: calc(0.85rem * var(--scale, 1));
+  border: 1px solid var(--line); border-radius: 100px;
+  padding: 0.5rem 1rem; background: var(--paper-card);
+  color: var(--ink); display: inline-flex; align-items: baseline; gap: 0.4rem;
+}
+.tag-item em {
+  font-style: normal; font-size: 0.65em; color: var(--stamp-red);
+  border-left: 1px solid var(--line); padding-left: 0.4rem;
+}
+.tools-strip { max-width: var(--max-w); margin: 2.6rem auto 0; padding: 1.6rem 1.5rem 0; border-top: 1px dashed var(--line); }
+.tools-label { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--ink-soft); letter-spacing: 0.08em; margin-bottom: 0.9rem; }
+.tools-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.tools-list span {
+  font-size: 0.85rem; background: var(--paper-card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 0.4rem 0.8rem; color: var(--ink-soft);
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-section { padding: 4rem 0; border-top: 1px solid var(--line); }
+.about-grid { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; position: relative; }
+.about-tab {
+  display: inline-block; background: var(--ink); color: var(--paper-card);
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  padding: 0.4rem 0.9rem; border-radius: var(--radius) var(--radius) 0 0; margin-bottom: -1px;
+}
+.about-content {
+  background: var(--paper-card); border: 1px solid var(--line); border-radius: 0 var(--radius) var(--radius) var(--radius);
+  padding: 2.4rem; box-shadow: var(--shadow-card);
+}
+.about-content p { max-width: 62ch; color: var(--ink); margin-bottom: 1.1rem; font-size: 1rem; }
+.about-content p:last-of-type { margin-bottom: 1.8rem; }
+.about-facts { display: grid; gap: 1rem; border-top: 1px dashed var(--line); padding-top: 1.5rem; }
+.about-facts div { font-size: 0.9rem; color: var(--ink-soft); }
+.about-facts span { display: block; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--stamp-red); margin-bottom: 0.3rem; }
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-section {
+  max-width: var(--max-w); margin: 0 auto; padding: 5rem 1.5rem 6rem; text-align: center; position: relative;
+}
+.contact-stamp { display: flex; justify-content: center; margin-bottom: 1.5rem; opacity: 0; transform: scale(1.3) rotate(6deg); transition: opacity 0.35s ease, transform 0.35s ease; }
+.contact-stamp.is-stamped { opacity: 1; transform: scale(1) rotate(6deg); }
+.contact-title { margin-bottom: 0.8rem; }
+.contact-sub { color: var(--ink-soft); max-width: 48ch; margin: 0 auto 2rem; }
+.contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.6rem; font-family: var(--font-mono); font-size: 0.9rem; }
+.contact-links a { text-decoration: none; border-bottom: 1px solid var(--stamp-red); padding-bottom: 2px; }
+.contact-links a:hover { color: var(--stamp-red); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer { text-align: center; padding: 2rem 1.5rem; border-top: 1px solid var(--line); }
+.site-footer p { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-soft); }
+
+/* ============================================================
+   FOCUS STATES
+   ============================================================ */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--stamp-red); outline-offset: 2px;
+}
